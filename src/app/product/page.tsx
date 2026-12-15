@@ -38,6 +38,9 @@ function ProductInner() {
         // Default to the first colour that has stock.
         const first = p.product_variants.find((v) => v.stock_quantity > 0) ?? p.product_variants[0];
         setColor(first?.color ?? null);
+        // One-size items (belts, bags…) need no size choice.
+        const sizes = new Set(p.product_variants.map((v) => v.size));
+        if (sizes.size === 1) setSize(first?.size ?? null);
       }
     });
     fetchBundles(id).then(setBundles);
@@ -135,7 +138,8 @@ function ProductInner() {
             size={size}
             onColor={(c) => {
               setColor(c);
-              setSize(null);
+              const sizes = new Set(product.product_variants.filter((v) => v.color === c).map((v) => v.size));
+              setSize(sizes.size === 1 ? Array.from(sizes)[0] : null);
             }}
             onSize={setSize}
           />

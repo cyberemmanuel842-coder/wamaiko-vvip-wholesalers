@@ -11,3 +11,6 @@ android/keystore.properties
 *.keystore
 next-env.d.ts
 *.tsbuildinfo
+supabase/functions/.e2e-ca.crt
+supabase/functions/.env
+supabase/.branches/

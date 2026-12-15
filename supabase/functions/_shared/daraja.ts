@@ -29,7 +29,10 @@ export function darajaConfig(): DarajaConfig {
   const transactionType = (Deno.env.get('MPESA_TRANSACTION_TYPE') ?? 'CustomerPayBillOnline') as DarajaConfig['transactionType'];
   return {
     env,
-    baseUrl: env === 'production' ? 'https://api.safaricom.co.ke' : 'https://sandbox.safaricom.co.ke',
+    // MPESA_API_BASE_URL is only for pointing tests at a mock Daraja server.
+    baseUrl:
+      Deno.env.get('MPESA_API_BASE_URL') ??
+      (env === 'production' ? 'https://api.safaricom.co.ke' : 'https://sandbox.safaricom.co.ke'),
     consumerKey: requireEnv('MPESA_CONSUMER_KEY'),
     consumerSecret: requireEnv('MPESA_CONSUMER_SECRET'),
     shortcode,

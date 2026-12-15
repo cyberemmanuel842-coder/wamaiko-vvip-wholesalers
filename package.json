@@ -11,7 +11,10 @@
     "typecheck": "tsc --noEmit",
     "cap:sync": "npm run build && npx cap sync android",
     "cap:open": "npx cap open android",
-    "android:bundle": "npm run cap:sync && cd android && ./gradlew bundleRelease"
+    "android:bundle": "npm run cap:sync && cd android && ./gradlew bundleRelease",
+    "test:db": "./supabase/tests/run.sh",
+    "test:functions": "deno test --allow-env supabase/functions/tests",
+    "test:e2e": "node tests/e2e/checkout.e2e.cjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.11",
@@ -38,6 +41,7 @@
     "eslint": "^8.57.1",
     "eslint-config-next": "^14.2.35",
     "postcss": "^8.5.35",
+    "supabase": "^3.6.0",
     "tailwindcss": "3.4",
     "typescript": "^6.0.3"
   }
