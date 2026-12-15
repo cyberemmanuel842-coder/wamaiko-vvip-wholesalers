@@ -1,0 +1,54 @@
+import type { Metadata, Viewport } from 'next';
+import './globals.css';
+import { AuthProvider } from '@/providers/AuthProvider';
+import { CartProvider } from '@/providers/CartProvider';
+import { StoreProvider } from '@/providers/StoreProvider';
+import { ToastProvider } from '@/providers/ToastProvider';
+import { Header } from '@/components/Header';
+import { BottomNav } from '@/components/BottomNav';
+import { NativeBridge } from '@/components/NativeBridge';
+
+export const metadata: Metadata = {
+  title: { default: 'Mtindo Fashion — Nairobi', template: '%s · Mtindo Fashion' },
+  description: 'Shop fashion online in Kenya. Pay with M-Pesa, get doorstep delivery countrywide or pick up in-store in Nairobi CBD.',
+  manifest: '/manifest.webmanifest',
+  applicationName: 'Mtindo',
+  appleWebApp: { capable: true, title: 'Mtindo', statusBarStyle: 'default' },
+  icons: { icon: '/icons/icon-192.png', apple: '/icons/icon-192.png' },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#16171a',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-KE">
+      <head>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>
+        <ToastProvider>
+          <AuthProvider>
+            <StoreProvider>
+              <CartProvider>
+                <NativeBridge />
+                <Header />
+                <main>{children}</main>
+                <BottomNav />
+              </CartProvider>
+            </StoreProvider>
+          </AuthProvider>
+        </ToastProvider>
+      </body>
+    </html>
+  );
+}

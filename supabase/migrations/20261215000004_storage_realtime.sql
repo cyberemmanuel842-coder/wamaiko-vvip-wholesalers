@@ -33,3 +33,4 @@ create policy "admins delete product images"
 alter publication supabase_realtime add table public.orders;
 alter publication supabase_realtime add table public.mpesa_transactions;
 alter publication supabase_realtime add table public.product_variants;
+alter publication supabase_realtime add table public.cart_items;  -- live cart sync across devices
