@@ -28,10 +28,10 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-brand-100 bg-white/90 pt-[env(safe-area-inset-top)] backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
-        <Link href="/" className="font-display text-xl font-semibold tracking-tight text-brand-900">
-          {settings?.store_name ?? 'Mtindo'}
+        <Link href="/" className="min-w-0 truncate font-display text-lg font-semibold tracking-tight text-brand-900 md:text-xl">
+          {settings?.store_name ?? 'Wamaiko VVIP Wholesalers'}
         </Link>
-        <nav className="hidden items-center gap-5 text-sm text-brand-600 md:flex">
+        <nav className="hidden shrink-0 items-center gap-5 text-sm text-brand-600 lg:flex">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="hover:text-brand-900">
               {n.label}
@@ -56,7 +56,7 @@ export function Header() {
             />
           </label>
         </form>
-        <div className="ml-auto flex items-center gap-1 md:ml-0">
+        <div className="ml-auto flex shrink-0 items-center gap-1 md:ml-0">
           {isAdmin && (
             <Link
               href="/admin/"

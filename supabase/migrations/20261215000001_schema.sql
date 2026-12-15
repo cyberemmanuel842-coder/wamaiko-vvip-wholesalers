@@ -1,5 +1,5 @@
 -- =============================================================================
--- Mtindo Fashion — core schema
+-- Wamaiko VVIP Wholesalers — core schema
 -- -----------------------------------------------------------------------------
 -- Conventions
 --   * Money is stored in whole Kenyan Shillings (integer). M-Pesa only accepts
@@ -89,7 +89,7 @@ create trigger users_touch before update on public.users
 -- ---------------------------------------------------------------------------
 create table public.store_settings (
   id                          int primary key default 1 check (id = 1),
-  store_name                  text not null default 'Mtindo Fashion',
+  store_name                  text not null default 'Wamaiko VVIP Wholesalers',
   address                     text not null default 'Moi Avenue, Nairobi CBD',
   latitude                    double precision default -1.2833,
   longitude                   double precision default 36.8236,
@@ -210,7 +210,7 @@ create sequence public.order_number_seq start 10001;
 
 create table public.orders (
   id                      uuid primary key default gen_random_uuid(),
-  order_number            text not null unique default ('MT' || nextval('public.order_number_seq')),
+  order_number            text not null unique default ('WV' || nextval('public.order_number_seq')),
   user_id                 uuid not null references auth.users (id) on delete restrict,
   customer_name           text not null,
   customer_phone          text not null check (customer_phone ~ '^254[17]\d{8}$'),

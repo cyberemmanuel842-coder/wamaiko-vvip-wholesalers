@@ -9,11 +9,11 @@ import { BottomNav } from '@/components/BottomNav';
 import { NativeBridge } from '@/components/NativeBridge';
 
 export const metadata: Metadata = {
-  title: { default: 'Mtindo Fashion — Nairobi', template: '%s · Mtindo Fashion' },
+  title: { default: 'Wamaiko VVIP Wholesalers — Nairobi', template: '%s · Wamaiko VVIP Wholesalers' },
   description: 'Shop fashion online in Kenya. Pay with M-Pesa, get doorstep delivery countrywide or pick up in-store in Nairobi CBD.',
   manifest: '/manifest.webmanifest',
-  applicationName: 'Mtindo',
-  appleWebApp: { capable: true, title: 'Mtindo', statusBarStyle: 'default' },
+  applicationName: 'Wamaiko VVIP',
+  appleWebApp: { capable: true, title: 'Wamaiko VVIP', statusBarStyle: 'default' },
   icons: { icon: '/icons/icon-192.png', apple: '/icons/icon-192.png' },
 };
 

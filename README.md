@@ -1,4 +1,4 @@
-# Mtindo Fashion — omni-channel fashion store for Kenya (Web + Android)
+# Wamaiko VVIP Wholesalers — omni-channel fashion store for Kenya (Web + Android)
 
 One Next.js + Tailwind codebase that ships as a **website (PWA)** and an
 **Android app (Capacitor)**, backed by **Supabase** (Postgres + RLS, Auth,

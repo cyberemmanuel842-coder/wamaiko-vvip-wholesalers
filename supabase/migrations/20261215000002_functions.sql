@@ -883,7 +883,7 @@ declare
   o public.orders;
 begin
   perform public.assert_admin();
-  v_code := regexp_replace(v_code, '^MTINDO-PICKUP:', '', 'i');
+  v_code := regexp_replace(v_code, '^WAMAIKO-PICKUP:', '', 'i');
 
   if v_code ~ '^\d{6}$' then
     select * into o from public.orders

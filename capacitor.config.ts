@@ -9,8 +9,8 @@ import type { CapacitorConfig } from '@capacitor/cli';
  * Firebase Android app used for push notifications.
  */
 const config: CapacitorConfig = {
-  appId: 'ke.co.mtindo.shop',
-  appName: 'Mtindo Fashion',
+  appId: 'ke.co.wamaikovvip.shop',
+  appName: 'Wamaiko VVIP Wholesalers',
   webDir: 'out',
   android: {
     allowMixedContent: false,

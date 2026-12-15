@@ -1,4 +1,4 @@
-package ke.co.mtindo.shop;
+package ke.co.wamaikovvip.shop;
 
 import com.getcapacitor.BridgeActivity;
 

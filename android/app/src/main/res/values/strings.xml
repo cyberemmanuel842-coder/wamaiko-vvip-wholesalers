@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Mtindo Fashion</string>
-    <string name="title_activity_main">Mtindo Fashion</string>
-    <string name="package_name">ke.co.mtindo.shop</string>
-    <string name="custom_url_scheme">ke.co.mtindo.shop</string>
+    <string name="app_name">Wamaiko VVIP</string>
+    <string name="title_activity_main">Wamaiko VVIP</string>
+    <string name="package_name">ke.co.wamaikovvip.shop</string>
+    <string name="custom_url_scheme">ke.co.wamaikovvip.shop</string>
 </resources>

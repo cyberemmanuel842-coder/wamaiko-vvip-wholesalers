@@ -1,11 +1,11 @@
 # Supabase CLI project config (only the parts this project relies on).
-project_id = "mtindo-fashion"
+project_id = "wamaiko-vvip-wholesalers"
 
 [auth]
 # Guests check out with an anonymous session so RLS can protect their orders
 # exactly like a registered customer's. They can later "upgrade" by adding an email.
 enable_anonymous_sign_ins = true
-site_url = "https://shop.example.co.ke"
+site_url = "https://wamaikovvip.co.ke"
 additional_redirect_urls = ["capacitor://localhost", "https://localhost"]
 
 # Safaricom cannot send a Supabase JWT, so the callback verifies its own secret

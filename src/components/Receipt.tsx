@@ -8,7 +8,7 @@ export function Receipt({ order, items, storeName }: { order: Order; items: Orde
     <div className="rounded-3xl border border-brand-100 bg-white p-5 text-sm">
       <div className="flex items-start justify-between">
         <div>
-          <p className="font-display text-lg font-semibold">{storeName ?? 'Mtindo Fashion'}</p>
+          <p className="font-display text-lg font-semibold">{storeName ?? 'Wamaiko VVIP Wholesalers'}</p>
           <p className="text-xs text-brand-500">Receipt · {order.order_number}</p>
         </div>
         <span className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold">{PAYMENT_LABEL[order.payment_status]}</span>

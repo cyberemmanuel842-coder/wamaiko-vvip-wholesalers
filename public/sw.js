@@ -5,7 +5,7 @@
  *  - Pages: network-first, falling back to the cached copy when offline.
  *  - Never caches Supabase API / auth / payment requests.
  */
-const VERSION = 'mtindo-v1';
+const VERSION = 'wamaiko-v1';
 const SHELL = ['/', '/shop/', '/cart/', '/orders/', '/manifest.webmanifest', '/icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {

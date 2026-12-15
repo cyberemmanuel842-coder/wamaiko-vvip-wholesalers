@@ -17,7 +17,7 @@ export const supabase = createClient(url ?? 'http://localhost:54321', anonKey ??
     persistSession: true,
     autoRefreshToken: true,
     detectSessionInUrl: true,
-    storageKey: 'mtindo-auth',
+    storageKey: 'wamaiko-auth',
   },
   realtime: { params: { eventsPerSecond: 5 } },
 });

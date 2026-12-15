@@ -1,9 +1,9 @@
 apply plugin: 'com.android.application'
 
 // Release signing: create android/keystore.properties (never commit it):
-//   storeFile=../mtindo-upload.jks
+//   storeFile=../wamaiko-upload.jks
 //   storePassword=...
-//   keyAlias=mtindo-upload
+//   keyAlias=wamaiko-upload
 //   keyPassword=...
 def keystorePropertiesFile = rootProject.file("keystore.properties")
 def keystoreProperties = new Properties()
@@ -12,10 +12,10 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace "ke.co.mtindo.shop"
+    namespace "ke.co.wamaikovvip.shop"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "ke.co.mtindo.shop"
+        applicationId "ke.co.wamaikovvip.shop"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Bump versionCode for EVERY Play Store upload

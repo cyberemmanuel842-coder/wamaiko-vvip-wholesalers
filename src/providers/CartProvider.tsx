@@ -40,7 +40,7 @@ interface CartState {
   refresh: () => Promise<void>;
 }
 
-const LS_KEY = 'mtindo-cart-v1';
+const LS_KEY = 'wamaiko-cart-v1';
 const MAX_QTY = 20;
 const CartContext = createContext<CartState | null>(null);
 

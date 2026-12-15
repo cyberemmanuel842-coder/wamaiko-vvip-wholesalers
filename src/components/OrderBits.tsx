@@ -73,7 +73,7 @@ export function QrPass({ order }: { order: Order }) {
   const [src, setSrc] = useState<string | null>(null);
   useEffect(() => {
     if (!order.pickup_qr_code) return;
-    QRCode.toDataURL(`MTINDO-PICKUP:${order.pickup_qr_code}`, { margin: 1, width: 480, errorCorrectionLevel: 'M' }).then(setSrc);
+    QRCode.toDataURL(`WAMAIKO-PICKUP:${order.pickup_qr_code}`, { margin: 1, width: 480, errorCorrectionLevel: 'M' }).then(setSrc);
   }, [order.pickup_qr_code]);
   if (!order.pickup_qr_code || !order.pickup_pin) return null;
   const collectable = order.order_status === 'confirmed' || order.order_status === 'ready_for_pickup';

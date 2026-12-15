@@ -15,7 +15,7 @@ Add the app's WebView origin to the Edge Functions CORS list:
 
 ## 2. Push notifications (Firebase Cloud Messaging)
 
-1. Firebase console → *Add app* → Android, package name **`ke.co.mtindo.shop`**
+1. Firebase console → *Add app* → Android, package name **`ke.co.wamaikovvip.shop`**
    (must match `appId` in `capacitor.config.ts`).
 2. Download `google-services.json` → put it in `android/app/`.
 3. Firebase → Project settings → Service accounts → *Generate new private key*.
@@ -28,16 +28,16 @@ then pushed alongside WhatsApp/SMS.
 ## 3. Create the upload key (once — back it up!)
 
 ```bash
-keytool -genkeypair -v -keystore android/mtindo-upload.jks -alias mtindo-upload \
+keytool -genkeypair -v -keystore android/wamaiko-upload.jks -alias wamaiko-upload \
   -keyalg RSA -keysize 2048 -validity 10000
 ```
 
 Create `android/keystore.properties` (git-ignored):
 
 ```properties
-storeFile=../mtindo-upload.jks
+storeFile=../wamaiko-upload.jks
 storePassword=YOUR_STORE_PASSWORD
-keyAlias=mtindo-upload
+keyAlias=wamaiko-upload
 keyPassword=YOUR_KEY_PASSWORD
 ```
 

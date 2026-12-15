@@ -146,7 +146,7 @@ reset role;
 -- ===== 4. Admin verifies pickup by QR and by PIN; balance must be collected
 select pg_temp.act('aaaaaaaa-0000-4000-8000-000000000002');
 do $$ declare r jsonb; o public.orders; begin
-  r := public.admin_lookup_pickup('MTINDO-PICKUP:' || (select v from ctx where k='qr2'));
+  r := public.admin_lookup_pickup('WAMAIKO-PICKUP:' || (select v from ctx where k='qr2'));
   assert (r->>'found')::boolean and (r->>'balance_due_kes')::int = 7560, r::text;
   r := public.admin_lookup_pickup((select v from ctx where k='pin2'));
   assert (r->>'found')::boolean;

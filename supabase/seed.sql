@@ -19,7 +19,7 @@ insert into public.delivery_zones (name, region, fee_kes, eta, sort_order) value
   ('Rest of Kenya (G4S / Courier)',    'Countrywide', 700, '2–4 days', 150);
 
 update public.store_settings set
-  store_name = 'Mtindo Fashion',
+  store_name = 'Wamaiko VVIP Wholesalers',
   address = 'Shop 14, Kimathi House, Kimathi Street, Nairobi CBD',
   latitude = -1.2841, longitude = 36.8233,
   google_maps_url = 'https://maps.google.com/?q=-1.2841,36.8233',
