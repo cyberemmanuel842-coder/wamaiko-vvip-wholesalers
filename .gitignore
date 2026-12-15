@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+supabase/.env
+supabase/.temp/
+android/app/release/
+android/keystore.properties
+*.jks
+*.keystore
+next-env.d.ts
+*.tsbuildinfo
