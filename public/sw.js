@@ -6,7 +6,9 @@
  *  - Never caches Supabase API / auth / payment requests.
  */
 const VERSION = 'wamaiko-v1';
-const SHELL = ['/', '/shop/', '/cart/', '/orders/', '/manifest.webmanifest', '/icons/icon-192.png'];
+// Works at the site root or in a sub-folder (GitHub Pages): paths are relative to the SW scope.
+const BASE = new URL(self.registration.scope).pathname; // always ends with '/'
+const SHELL = ['', 'shop/', 'cart/', 'orders/', 'manifest.webmanifest', 'icons/icon-192.png'].map((p) => BASE + p);
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -24,7 +26,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin && !url.hostname.endsWith('gstatic.com') && !url.hostname.endsWith('googleapis.com')) return;
 
-  if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/') || url.hostname.includes('fonts.')) {
+  if (url.pathname.startsWith(BASE + '_next/static/') || url.pathname.startsWith(BASE + 'icons/') || url.hostname.includes('fonts.')) {
     e.respondWith(
       caches.match(req).then(
         (hit) =>
@@ -47,7 +49,7 @@ self.addEventListener('fetch', (e) => {
           caches.open(VERSION).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match('/'))),
+        .catch(() => caches.match(req).then((hit) => hit || caches.match(BASE))),
     );
   }
 });

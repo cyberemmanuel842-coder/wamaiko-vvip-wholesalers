@@ -6,8 +6,12 @@
  *
  * @type {import('next').NextConfig}
  */
+// Set when the site is served from a sub-folder, e.g. GitHub Pages: /wamaiko-vvip-wholesalers
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 const nextConfig = {
   output: 'export',
+  basePath,
   trailingSlash: true, // /shop -> /shop/index.html, required for Capacitor's file server
   images: { unoptimized: true }, // next/image optimisation needs a server
   reactStrictMode: true,

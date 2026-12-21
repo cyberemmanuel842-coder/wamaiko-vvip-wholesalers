@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { withBase } from '@/lib/basePath';
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { fetchBundles, fetchProduct } from '@/lib/catalog';
@@ -71,7 +72,7 @@ function ProductInner() {
     return <EmptyState title="Product not found" body="It may have sold out or been removed." action={<Link href="/shop/" className="underline">Back to shop</Link>} />;
   }
 
-  const images = product.images.length ? product.images : ['/placeholder.svg'];
+  const images = product.images.length ? product.images : [withBase('/placeholder.svg')];
   const soldOut = variant && variant.stock_quantity === 0;
 
   async function addToCart() {

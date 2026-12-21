@@ -1,4 +1,5 @@
 import type { FulfillmentType, OrderStatus, PaymentStatus } from './types';
+import { withBase } from '@/lib/basePath';
 
 export const kes = (n: number | null | undefined) => `KES ${Math.round(n ?? 0).toLocaleString('en-KE')}`;
 
@@ -58,7 +59,7 @@ export const FULFILLMENT_LABEL: Record<FulfillmentType, string> = {
 
 /** Resize hint for remote images (Unsplash / Supabase render endpoint). */
 export function imageUrl(url: string | null | undefined, width = 600): string {
-  if (!url) return '/placeholder.svg';
+  if (!url) return withBase('/placeholder.svg');
   try {
     const u = new URL(url);
     if (u.hostname.endsWith('unsplash.com')) {

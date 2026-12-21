@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { withBase } from '@/lib/basePath';
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { supabase } from '@/lib/supabase';
@@ -28,7 +29,7 @@ function AuthForms() {
     setBusy(true);
     try {
       if (mode === 'reset') {
-        const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/account/` });
+        const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}${withBase('/account/')}` });
         if (error) throw error;
         toast('Check your email for a reset link', 'success');
         return;

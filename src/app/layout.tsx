@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { withBase } from '@/lib/basePath';
 import './globals.css';
 import { AuthProvider } from '@/providers/AuthProvider';
 import { CartProvider } from '@/providers/CartProvider';
@@ -11,10 +12,10 @@ import { NativeBridge } from '@/components/NativeBridge';
 export const metadata: Metadata = {
   title: { default: 'Wamaiko VVIP Wholesalers — Nairobi', template: '%s · Wamaiko VVIP Wholesalers' },
   description: 'Shop fashion online in Kenya. Pay with M-Pesa, get doorstep delivery countrywide or pick up in-store in Nairobi CBD.',
-  manifest: '/manifest.webmanifest',
+  manifest: withBase('/manifest.webmanifest'),
   applicationName: 'Wamaiko VVIP',
   appleWebApp: { capable: true, title: 'Wamaiko VVIP', statusBarStyle: 'default' },
-  icons: { icon: '/icons/icon-192.png', apple: '/icons/icon-192.png' },
+  icons: { icon: withBase('/icons/icon-192.png'), apple: withBase('/icons/icon-192.png') },
 };
 
 export const viewport: Viewport = {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { withBase } from '@/lib/basePath';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/providers/AuthProvider';
 import { initNativeShell, registerPush } from '@/lib/native';
@@ -21,7 +22,7 @@ export function NativeBridge() {
   // Register the PWA service worker on the web build.
   useEffect(() => {
     if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production' && location.protocol === 'https:') {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
+      navigator.serviceWorker.register(withBase('/sw.js')).catch(() => {});
     }
   }, []);
 
