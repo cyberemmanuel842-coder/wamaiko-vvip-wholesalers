@@ -33,6 +33,13 @@
   .section-title {
     @apply font-display text-2xl font-semibold tracking-tight;
   }
+  /* The "VVIP WHOLESALERS" tagline gradient from the logo */
+  .text-vvip {
+    @apply bg-gradient-to-r from-[#6f72ee] via-[#9a6ee8] to-[#e07acf] bg-clip-text text-transparent;
+  }
+  .bg-vvip {
+    @apply bg-gradient-to-r from-[#6f72ee] via-[#9a6ee8] to-[#e07acf];
+  }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }

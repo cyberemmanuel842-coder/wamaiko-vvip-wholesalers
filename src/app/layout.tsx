@@ -8,10 +8,11 @@ import { ToastProvider } from '@/providers/ToastProvider';
 import { Header } from '@/components/Header';
 import { BottomNav } from '@/components/BottomNav';
 import { NativeBridge } from '@/components/NativeBridge';
+import { WhatsAppButton } from '@/components/WhatsAppButton';
 
 export const metadata: Metadata = {
-  title: { default: 'Wamaiko VVIP Wholesalers — Nairobi', template: '%s · Wamaiko VVIP Wholesalers' },
-  description: 'Shop fashion online in Kenya. Pay with M-Pesa, get doorstep delivery countrywide or pick up in-store in Nairobi CBD.',
+  title: { default: 'Wamaiko VVIP Wholesalers — Bungoma', template: '%s · Wamaiko VVIP Wholesalers' },
+  description: 'Shop fashion online in Kenya. Pay with M-Pesa, get doorstep delivery countrywide or pick up in-store at Supreme Centre, Bungoma.',
   manifest: withBase('/manifest.webmanifest'),
   applicationName: 'Wamaiko VVIP',
   appleWebApp: { capable: true, title: 'Wamaiko VVIP', statusBarStyle: 'default' },
@@ -22,7 +23,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#16171a',
+  themeColor: '#18223f',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <NativeBridge />
                 <Header />
                 <main>{children}</main>
+                <WhatsAppButton />
                 <BottomNav />
               </CartProvider>
             </StoreProvider>

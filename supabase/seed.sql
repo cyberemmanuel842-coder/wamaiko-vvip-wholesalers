@@ -1,37 +1,17 @@
 -- Demo data for local development (`supabase db reset` runs this automatically).
 -- Images use Unsplash CDN URLs; replace with your own uploads in production.
 
-insert into public.delivery_zones (name, region, fee_kes, eta, sort_order) values
-  ('Nairobi CBD',                      'Nairobi',  150, 'Same day',   10),
-  ('Westlands / Parklands',            'Nairobi',  250, 'Same day',   20),
-  ('Kilimani / Kileleshwa / Lavington','Nairobi',  300, 'Same day',   30),
-  ('Eastlands (Buruburu, Umoja, Donholm)', 'Nairobi', 300, 'Same day', 40),
-  ('South B / South C / Langata',      'Nairobi',  300, 'Same day',   50),
-  ('Karen / Rongai',                   'Nairobi',  400, 'Next day',   60),
-  ('Ruaka / Kiambu / Thika Road',      'Nairobi Metro', 400, 'Next day', 70),
-  ('Kitengela / Syokimau / Athi River','Nairobi Metro', 450, 'Next day', 80),
-  ('Nakuru / Naivasha',                'Rift Valley', 500, '1–2 days', 90),
-  ('Eldoret / Kitale',                 'Rift Valley', 550, '1–2 days', 100),
-  ('Mombasa / Diani / Malindi',        'Coast',       600, '1–2 days', 110),
-  ('Kisumu / Kakamega / Bungoma',      'Western & Nyanza', 600, '1–2 days', 120),
-  ('Nyeri / Meru / Embu',              'Central & Eastern', 500, '1–2 days', 130),
-  ('Machakos / Kitui / Makueni',       'Eastern', 500, '1–2 days', 140),
-  ('Rest of Kenya (G4S / Courier)',    'Countrywide', 700, '2–4 days', 150);
+-- Delivery zones and the Bungoma store details come from migration
+-- 20261222000001_bungoma_store.sql, so production gets them too.
 
 update public.store_settings set
-  store_name = 'Wamaiko VVIP Wholesalers',
-  address = 'Shop 14, Kimathi House, Kimathi Street, Nairobi CBD',
-  latitude = -1.2841, longitude = 36.8233,
-  google_maps_url = 'https://maps.google.com/?q=-1.2841,36.8233',
-  support_phone = '254712345678',
-  whatsapp_number = '254712345678',
   reservation_deposit_type = 'percent',
   reservation_deposit_value = 20
 where id = 1;
 
 with p as (
   insert into public.products (id, name, description, fabric_details, price_kes, compare_at_price_kes, category, model_fit_note, images, is_featured) values
-  ('11111111-1111-4111-8111-000000000001', 'Linen Resort Shirt', 'Breezy short-sleeve shirt with a relaxed camp collar. Made for Nairobi afternoons and Diani evenings.', '100% linen · Machine wash cold · Relaxed fit', 2800, 3500, 'men', 'Model is 6''0" wearing size L', array['https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=1000','https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=1000'], true),
+  ('11111111-1111-4111-8111-000000000001', 'Linen Resort Shirt', 'Breezy short-sleeve shirt with a relaxed camp collar. Made for warm afternoons and evenings out.', '100% linen · Machine wash cold · Relaxed fit', 2800, 3500, 'men', 'Model is 6''0" wearing size L', array['https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=1000','https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=1000'], true),
   ('11111111-1111-4111-8111-000000000002', 'Tailored Chino Trousers', 'Slim-tapered chinos with a touch of stretch — office to weekend.', '98% cotton, 2% elastane · Mid-rise', 3200, null, 'men', 'Model is 6''0" wearing size 32 (M)', array['https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=1000'], true),
   ('11111111-1111-4111-8111-000000000003', 'Classic White Sneakers', 'Minimal leather low-tops with a cushioned sole.', 'Genuine leather upper · Rubber sole', 4500, 5200, 'shoes', 'True to size. Half sizes: go up.', array['https://images.unsplash.com/photo-1549298916-b41d501d3772?w=1000'], true),
   ('11111111-1111-4111-8111-000000000004', 'Kitenge Wrap Dress', 'Bold African-print wrap dress that flatters every shape.', '100% cotton wax print · Hand wash', 3900, null, 'women', 'Model is 5''9" wearing size M', array['https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=1000'], true),

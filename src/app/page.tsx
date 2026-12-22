@@ -4,10 +4,12 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { fetchBundles, fetchProducts } from '@/lib/catalog';
 import type { Bundle, ProductWithVariants } from '@/lib/types';
-import { imageUrl } from '@/lib/format';
+import { imageUrl, prettyPhone } from '@/lib/format';
 import { ProductCard, ProductGridSkeleton } from '@/components/ProductCard';
 import { useStore } from '@/providers/StoreProvider';
-import { ClockIcon, MapPinIcon, StoreIcon, TruckIcon, HangerIcon } from '@/components/icons';
+import { ClockIcon, MapPinIcon, StoreIcon, TruckIcon, HangerIcon, WhatsAppIcon } from '@/components/icons';
+import { withBase } from '@/lib/basePath';
+
 
 const TILES = [
   { href: '/shop/?category=women', label: 'Women', img: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600' },
@@ -38,9 +40,9 @@ export default function HomePage() {
           className="absolute inset-0 h-full w-full object-cover opacity-50"
         />
         <div className="relative px-6 py-14 md:px-12 md:py-24">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/70">New season · Nairobi</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/70">New season · Bungoma</p>
           <h1 className="mt-3 max-w-md font-display text-4xl font-semibold leading-tight md:text-5xl">Dress the city. Pay with M-Pesa.</h1>
-          <p className="mt-3 max-w-sm text-sm text-white/80">Doorstep delivery across Kenya, or reserve online and try it on at our CBD shop.</p>
+          <p className="mt-3 max-w-sm text-sm text-white/80">Doorstep delivery across Kenya, or reserve online and try it on at our shop in Supreme Centre, Bungoma.</p>
           <div className="mt-6 flex gap-3">
             <Link href="/shop/" className="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-900">
               Shop now
@@ -140,16 +142,32 @@ export default function HomePage() {
             <p className="mt-1 flex items-start gap-2 text-sm text-brand-700">
               <ClockIcon className="mt-0.5 h-4 w-4 shrink-0" /> {settings.opening_hours}
             </p>
+            {settings.whatsapp_number && (
+              <p className="mt-1 flex items-start gap-2 text-sm text-brand-700">
+                <WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0" />
+                <a href={`https://wa.me/${settings.whatsapp_number}`} target="_blank" rel="noreferrer" className="underline">
+                  {prettyPhone(settings.whatsapp_number)}
+                </a>
+              </p>
+            )}
             {settings.google_maps_url && (
-              <a href={settings.google_maps_url} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-semibold underline">
-                Get directions
+              <a
+                href={settings.google_maps_url}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand-900 px-4 py-2.5 text-sm font-semibold text-white"
+              >
+                <MapPinIcon className="h-4 w-4" /> Get directions on Google Maps
               </a>
             )}
           </div>
-          <p className="text-sm text-brand-600">
+          <div className="space-y-4">
+            <img src={withBase('/logo.png')} alt="Wamaiko VVIP Wholesalers" className="h-28 w-auto md:h-36" />
+            <p className="text-sm text-brand-600">
             Choose <b>In-Store Pickup</b> at checkout to skip delivery fees, or <b>Reserve &amp; Try On</b> to hold items for{' '}
             {settings.reservation_hours} hours and pay the balance after trying them on.
-          </p>
+            </p>
+          </div>
         </section>
       )}
     </div>

@@ -18,7 +18,7 @@ export default function SettingsPage() {
   const [s, setS] = useState<StoreSettings | null>(null);
   const [zones, setZones] = useState<DeliveryZone[]>([]);
   const [saving, setSaving] = useState(false);
-  const [newZone, setNewZone] = useState({ name: '', region: 'Nairobi', fee_kes: '', eta: 'Same day' });
+  const [newZone, setNewZone] = useState({ name: '', region: 'Bungoma', fee_kes: '', eta: 'Same day' });
 
   const loadZones = () =>
     supabase

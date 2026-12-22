@@ -158,7 +158,7 @@ function ProductInner() {
             </Button>
           )}
           <p className="mt-3 flex items-center gap-2 text-xs text-brand-500">
-            <StoreIcon className="h-4 w-4" /> Free in-store pickup · Reserve &amp; try on in Nairobi CBD
+            <StoreIcon className="h-4 w-4" /> Free in-store pickup · Reserve &amp; try on at Supreme Centre, Bungoma
           </p>
         </div>
 

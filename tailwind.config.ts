@@ -1,9 +1,10 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * Design tokens for the storefront. "brand" is a deep ink used for primary
- * actions, "accent" a warm terracotta used sparingly for sale/highlight badges,
- * and "mpesa" the M-Pesa green so the payment CTA is instantly recognisable.
+ * Design tokens taken from the Wamaiko VVIP logo: "brand" is the logo's navy
+ * (WAMAIKO lettering) used for text and primary actions, "accent" the violet of
+ * the "VVIP WHOLESALERS" tagline for highlights, "gold" the pen nib, and
+ * "mpesa" the M-Pesa green so the payment CTA is instantly recognisable.
  */
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
@@ -11,24 +12,25 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          50: '#f6f6f7',
-          100: '#e2e3e6',
-          200: '#c5c7cd',
-          300: '#9fa2ac',
-          400: '#787c88',
-          500: '#5d616d',
-          600: '#494c56',
-          700: '#3b3d45',
-          800: '#26272c',
-          900: '#16171a',
+          50: '#f4f6fb',
+          100: '#e6eaf4',
+          200: '#cbd3e7',
+          300: '#a3b0d2',
+          400: '#7385b5',
+          500: '#52659b',
+          600: '#3e5085',
+          700: '#33436f',
+          800: '#24325a',
+          900: '#18223f',
         },
         accent: {
-          50: '#fdf4f0',
-          100: '#fae3d8',
-          400: '#e07a52',
-          500: '#d0603a',
-          600: '#b44a28',
+          50: '#f5f2ff',
+          100: '#ebe4fe',
+          400: '#9b7cf2',
+          500: '#7f5ae6',
+          600: '#6a45cf',
         },
+        gold: { 50: '#faf6ee', 400: '#c9ab6d', 500: '#b6995e', 600: '#977b44' },
         mpesa: { 500: '#3aa335', 600: '#2f8a2b', 700: '#256f22' },
       },
       fontFamily: {

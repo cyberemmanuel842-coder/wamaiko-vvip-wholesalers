@@ -19,7 +19,7 @@ import { ClockIcon, HangerIcon, MapPinIcon, StoreIcon, TruckIcon } from '@/compo
 
 const OPTIONS: { value: FulfillmentType; title: string; blurb: string; Icon: typeof TruckIcon }[] = [
   { value: 'delivery', title: 'Doorstep Delivery', blurb: 'Anywhere in Kenya', Icon: TruckIcon },
-  { value: 'pickup', title: 'In-Store Pickup', blurb: 'Free · Nairobi CBD', Icon: StoreIcon },
+  { value: 'pickup', title: 'In-Store Pickup', blurb: 'Free · Supreme Centre, Bungoma', Icon: StoreIcon },
   { value: 'reserve_try_on', title: 'Reserve & Try On', blurb: 'Pay after fitting', Icon: HangerIcon },
 ];
 

@@ -25,11 +25,11 @@ do $$
 declare r jsonb; v uuid; z uuid;
 begin
   select id into v from public.product_variants where sku = 'LRS-SND-L';  -- stock 2, price 2800
-  select id into z from public.delivery_zones where name = 'Nairobi CBD'; -- fee 150
+  select id into z from public.delivery_zones where name = 'Bungoma Town'; -- fee 100
   r := public.place_order(jsonb_build_array(jsonb_build_object('variant_id', v, 'quantity', 2)),
                           'delivery', 'Wanjiku M', '0712 345 678', z, 'Kenyatta Ave, Room 4', null);
-  assert (r->>'total_amount_kes')::int = 5750, 'total ' || r;
-  assert (r->>'amount_due_online_kes')::int = 5750;
+  assert (r->>'total_amount_kes')::int = 5700, 'total ' || r;
+  assert (r->>'amount_due_online_kes')::int = 5700;
   insert into ctx values ('o1', r->>'order_id');
   -- cannot buy more than in stock
   begin
@@ -61,21 +61,21 @@ reset role;
 
 -- ===== 2. Payment: STK recorded, callback success => stock deducted, confirmed
 set local role service_role;
-select public.record_stk_request((select v::uuid from ctx where k='o1'), 'full', '254712345678', 5750, 'mr-1', 'ws_CO_1');
+select public.record_stk_request((select v::uuid from ctx where k='o1'), 'full', '254712345678', 5700, 'mr-1', 'ws_CO_1');
 do $$
 declare r jsonb; o public.orders;
 begin
-  r := public.apply_mpesa_result('ws_CO_1', 0, 'Processed', 'QWE123RTY4', 5750, '254712345678', now(), '{}'::jsonb, '196.201.214.200');
+  r := public.apply_mpesa_result('ws_CO_1', 0, 'Processed', 'QWE123RTY4', 5700, '254712345678', now(), '{}'::jsonb, '196.201.214.200');
   assert r->>'outcome' = 'success', r::text;
   assert (r->>'newly_confirmed')::boolean;
   select * into o from public.orders where id = (select v::uuid from ctx where k='o1');
-  assert o.order_status = 'confirmed' and o.payment_status = 'paid' and o.stock_committed and o.amount_paid_kes = 5750;
+  assert o.order_status = 'confirmed' and o.payment_status = 'paid' and o.stock_committed and o.amount_paid_kes = 5700;
   assert o.mpesa_receipt_number = 'QWE123RTY4';
   assert (select stock_quantity from public.product_variants where sku='LRS-SND-L') = 0, 'stock not deducted';
   -- replay of same callback is a no-op
-  r := public.apply_mpesa_result('ws_CO_1', 0, 'Processed', 'QWE123RTY4', 5750, '254712345678', now(), '{}'::jsonb, null);
+  r := public.apply_mpesa_result('ws_CO_1', 0, 'Processed', 'QWE123RTY4', 5700, '254712345678', now(), '{}'::jsonb, null);
   assert r->>'outcome' = 'duplicate', r::text;
-  assert (select amount_paid_kes from public.orders where id = o.id) = 5750;
+  assert (select amount_paid_kes from public.orders where id = o.id) = 5700;
   -- delivery order has no pickup pin
   assert o.pickup_pin is null;
 end $$;
@@ -170,7 +170,7 @@ do $$ declare r jsonb; o public.orders; begin
     raise exception 'bad transition allowed';
   exception when others then assert sqlerrm = 'INVALID_STATUS_TRANSITION', sqlerrm; end;
   r := public.admin_kpis(now() - interval '1 day', now() + interval '1 minute');
-  assert (r->>'revenue_kes')::int = 5750 + 9450 + 1500, r::text;
+  assert (r->>'revenue_kes')::int = 5700 + 9450 + 1500, r::text;
   assert (select count(*) from public.admin_revenue_series(now() - interval '6 days', now(), 'day')) = 7;
   assert (select count(*) from public.admin_best_sellers(now() - interval '1 day', now() + interval '1 minute', 5)) >= 3;
   assert (select count(*) from public.admin_low_stock()) > 0;

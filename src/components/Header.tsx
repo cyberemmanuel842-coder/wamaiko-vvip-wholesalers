@@ -8,6 +8,7 @@ import { useCart } from '@/providers/CartProvider';
 import { useAuth } from '@/providers/AuthProvider';
 import { useStore } from '@/providers/StoreProvider';
 import { BagIcon, SearchIcon, UserIcon } from './icons';
+import { withBase } from '@/lib/basePath';
 
 const NAV = [
   { href: '/shop/?category=women', label: 'Women' },
@@ -28,8 +29,12 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-brand-100 bg-white/90 pt-[env(safe-area-inset-top)] backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
-        <Link href="/" className="min-w-0 truncate font-display text-lg font-semibold tracking-tight text-brand-900 md:text-xl">
-          {settings?.store_name ?? 'Wamaiko VVIP Wholesalers'}
+        <Link href="/" className="flex min-w-0 items-center gap-2" aria-label={settings?.store_name ?? 'Wamaiko VVIP Wholesalers'}>
+          <img src={withBase('/logo-mark.png')} alt="" className="h-9 w-auto shrink-0" />
+          <span className="min-w-0 leading-none">
+            <span className="block truncate text-base font-extrabold tracking-[0.08em] text-brand-800 md:text-lg">WAMAIKO</span>
+            <span className="text-vvip block truncate text-[10px] font-bold tracking-[0.2em] md:text-[11px]">VVIP WHOLESALERS</span>
+          </span>
         </Link>
         <nav className="hidden shrink-0 items-center gap-5 text-sm text-brand-600 lg:flex">
           {NAV.map((n) => (
